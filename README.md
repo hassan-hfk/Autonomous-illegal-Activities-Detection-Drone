@@ -36,7 +36,7 @@ flowchart LR
     C -- yes --> FR[Face recognition<br/>match against known faces]
     FR --> LOG[Log name + timestamp]
     FR --> CLIP[Save evidence clip]
-    US[Ultrasonic sensors] --> NAV[Obstacle avoidance]
+    US[Ultrasonic / IR sensors] --> NAV[Obstacle avoidance]
     NAV --> FC[Flight controller]
 ```
 
