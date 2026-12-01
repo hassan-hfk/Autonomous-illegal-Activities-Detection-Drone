@@ -1,6 +1,44 @@
-# Autonomous-illegal-Activities-Detection-Drone
+# Autonomous Illegal Activity Detection Drone
 
 This project implements a drone-based surveillance system capable of detecting illegal activities—specifically cigarette smoking—and identifying involved individuals using facial recognition. The system uses YOLOv8 for object detection, facial recognition for identity verification, and onboard sensors for real-time obstacle avoidance during autonomous navigation.
+
+---
+
+<p align="center">
+  <img src="smoking_face_detection_yolov8n/val_batch0_pred.jpg" width="700" alt="YOLOv8n detecting faces and cigarettes on the validation set"/>
+  <br/><i>Custom YOLOv8n model detecting faces and cigarettes on held-out validation images</i>
+</p>
+
+### Detector results
+
+YOLOv8n fine-tuned for 100 epochs at 640 px on a face + cigarette dataset:
+
+| Metric | Value |
+|--------|-------|
+| Precision | 0.98 |
+| Recall | 0.94 |
+| mAP@50 | 0.97 |
+| mAP@50-95 | 0.70 |
+
+<p align="center">
+  <img src="smoking_face_detection_yolov8n/results.png" width="700" alt="Training curves"/>
+  <br/>
+  <img src="smoking_face_detection_yolov8n/confusion_matrix_normalized.png" width="420" alt="Normalized confusion matrix"/>
+</p>
+
+### How it works
+
+```mermaid
+flowchart LR
+    CAM[Drone camera] --> Y[YOLOv8n<br/>face + cigarette]
+    Y --> C{Cigarette and face<br/>in the same frame?}
+    C -- no --> CAM
+    C -- yes --> FR[Face recognition<br/>match against known faces]
+    FR --> LOG[Log name + timestamp]
+    FR --> CLIP[Save evidence clip]
+    US[Ultrasonic sensors] --> NAV[Obstacle avoidance]
+    NAV --> FC[Flight controller]
+```
 
 ---
 
